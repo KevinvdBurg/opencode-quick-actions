@@ -1,0 +1,199 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "opencode-quick-actions",
+  "title": "OpenCode Quick Actions",
+  "description": "Perform one-shot text actions using your OpenCode providers",
+  "icon": "extension-icon.png",
+  "author": "KevinvdBurg",
+  "pastContributors": ["alanzchen", "kolacek.m", "JonathanAquino", "drewbabel"],
+  "platforms": ["macOS"],
+  "categories": ["Productivity"],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "summarize",
+      "title": "Summarize",
+      "subtitle": "OpenCode",
+      "description": "Summarize selected text",
+      "mode": "view",
+      "preferences": [
+        {
+          "name": "prompt_summarize",
+          "title": "Summarize Prompt",
+          "description": "The instruction used by the summarize command",
+          "type": "textfield",
+          "default": "Summarize the following text as concisely as possible.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "rewrite",
+      "title": "Rewrite",
+      "subtitle": "OpenCode",
+      "description": "Rewrite selected text",
+      "mode": "view",
+      "preferences": [
+        {
+          "name": "prompt_rewrite",
+          "title": "Rewrite Prompt",
+          "description": "The instruction used by the rewrite command",
+          "type": "textfield",
+          "default": "Rewrite this using an academic tone.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "refine",
+      "title": "Refine",
+      "subtitle": "OpenCode",
+      "description": "Refine the writing of selected text",
+      "mode": "view",
+      "preferences": [
+        {
+          "name": "prompt_refine",
+          "title": "Refine Prompt",
+          "description": "The instruction used by the refine command",
+          "type": "textfield",
+          "default": "Refine the writing and correct grammar mistakes.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "custom",
+      "title": "Custom Action",
+      "subtitle": "OpenCode",
+      "description": "Transform selected text using a custom instruction",
+      "mode": "view",
+      "preferences": [
+        {
+          "name": "prompt_custom",
+          "title": "Custom Prompt",
+          "description": "The instruction used by this command",
+          "type": "textfield",
+          "default": "Refine the writing and correct grammar mistakes.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "execute",
+      "title": "Execute",
+      "subtitle": "OpenCode",
+      "description": "Replace selected text with OpenCode output",
+      "mode": "no-view"
+    },
+    {
+      "name": "preview",
+      "title": "Preview",
+      "subtitle": "OpenCode",
+      "description": "Use selected text as input and preview the output",
+      "mode": "view"
+    },
+    {
+      "name": "transform",
+      "title": "Transform",
+      "subtitle": "OpenCode",
+      "description": "Replace selected text using an instruction entered when the command runs",
+      "mode": "no-view",
+      "arguments": [
+        {
+          "name": "prompt",
+          "placeholder": "e.g. beautify JSON",
+          "type": "text",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "transform-preview",
+      "title": "Transform Preview",
+      "subtitle": "OpenCode",
+      "description": "Preview a text transformation without replacing the selection",
+      "mode": "view",
+      "arguments": [
+        {
+          "name": "prompt",
+          "placeholder": "e.g. beautify JSON",
+          "type": "text",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "check-opencode-setup",
+      "title": "Check OpenCode Setup",
+      "subtitle": "OpenCode",
+      "description": "Check the OpenCode installation, provider, and model configuration",
+      "mode": "view"
+    },
+    {
+      "name": "choose-default-model",
+      "title": "Choose Models",
+      "subtitle": "OpenCode",
+      "description": "Choose default and command-specific OpenCode models",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "opencodeBinary",
+      "title": "OpenCode Binary",
+      "description": "Optional absolute path to the OpenCode executable",
+      "type": "textfield",
+      "placeholder": "/opt/homebrew/bin/opencode",
+      "required": false
+    },
+    {
+      "name": "serverUrl",
+      "title": "OpenCode Server URL",
+      "description": "Optional running local OpenCode server",
+      "type": "textfield",
+      "placeholder": "http://127.0.0.1:4096",
+      "required": false
+    },
+    {
+      "name": "keepSessions",
+      "title": "Keep OpenCode Sessions",
+      "description": "Keep successful quick-action sessions in OpenCode history",
+      "type": "checkbox",
+      "label": "Enabled",
+      "default": false,
+      "required": false
+    },
+    {
+      "name": "sidenote",
+      "title": "SideNote Integration",
+      "description": "Send results to SideNotes",
+      "type": "checkbox",
+      "label": "Enabled",
+      "default": false,
+      "required": false
+    }
+  ],
+  "dependencies": {
+    "@opencode-ai/sdk": "1.18.5",
+    "@raycast/api": "^1.104.23",
+    "@raycast/utils": "^2.2.7",
+    "run-applescript": "^7.1.0"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.0.4",
+    "@types/node": "22.19.17",
+    "@types/react": "19.0.10",
+    "eslint": "^9.22.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2"
+  },
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "test": "node --test --experimental-strip-types tests/*.test.ts",
+    "prepublishOnly": "echo \"\\n\\nUse npm run publish to publish this Raycast extension.\\n\\n\" && exit 1",
+    "publish": "npx @raycast/api@latest publish"
+  }
+}
