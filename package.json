@@ -164,6 +164,15 @@
       "required": false
     },
     {
+      "name": "showOriginalText",
+      "title": "Show Original Text",
+      "description": "Display the selected text in the result sidebar",
+      "type": "checkbox",
+      "label": "Enabled",
+      "default": true,
+      "required": false
+    },
+    {
       "name": "sidenote",
       "title": "SideNote Integration",
       "description": "Send results to SideNotes",
